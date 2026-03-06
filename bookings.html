@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Bookings</title>
+</head>
+<body>
+    <h2>Booking History</h2>
+    <ul>
+        {% for b in user_bookings %}
+            <li>{{ b.airline }}: {{ b.source }} to {{ b.destination }}</li>
+        {% endfor %}
+    </ul>
+    <a href="/">Back to Home</a>
+</body>
+</html>

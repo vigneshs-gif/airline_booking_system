@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Flight Results</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<style>
+
+body{
+font-family:Arial;
+background:#f4f7f9;
+margin:0;
+}
+
+.navbar{
+background:#002347;
+color:white;
+padding:15px 40px;
+display:flex;
+justify-content:space-between;
+}
+
+.navbar a{
+color:white;
+text-decoration:none;
+margin-left:20px;
+}
+
+.results-container{
+width:80%;
+margin:30px auto;
+}
+
+.flight-card{
+background:white;
+padding:20px;
+margin-bottom:15px;
+border-radius:10px;
+box-shadow:0 3px 10px rgba(0,0,0,0.1);
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.flight-info{
+display:flex;
+align-items:center;
+gap:20px;
+}
+
+.airline{
+font-weight:bold;
+font-size:18px;
+}
+
+.time{
+font-size:22px;
+font-weight:bold;
+}
+
+.route{
+font-size:14px;
+color:#777;
+}
+
+.duration{
+color:#555;
+}
+
+.price{
+font-size:22px;
+color:#ff6600;
+font-weight:bold;
+}
+
+.book-btn{
+padding:10px 18px;
+border:none;
+background:#ff6600;
+color:white;
+border-radius:5px;
+cursor:pointer;
+}
+
+.book-btn:hover{
+background:#ff8533;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="navbar">
+
+<h2>✈ SkyWings Airlines</h2>
+
+<div>
+
+<a href="/">Home</a>
+
+</div>
+
+</div>
+
+<div class="results-container">
+
+<h2>Available Flights</h2>
+
+{% for flight in flights %}
+
+<div class="flight-card">
+
+<div class="flight-info">
+
+<div>
+
+<div class="airline">{{ flight.airline }}</div>
+
+<div class="route">{{ source }} → {{ destination }}</div>
+
+</div>
+
+<div>
+
+<div class="time">06:30</div>
+
+<div class="route">{{ source }}</div>
+
+</div>
+
+<div class="duration">
+
+✈ Non-Stop  
+2h 30m
+
+</div>
+
+<div>
+
+<div class="time">09:00</div>
+
+<div class="route">{{ destination }}</div>
+
+</div>
+
+</div>
+
+<div>
+
+<div class="price">₹{{ flight.price }}</div>
+
+<a href="/select-seat?airline={{ flight.airline }}&price={{ flight.price }}&source={{ source }}&destination={{ destination }}&date={{ date }}">
+
+<button class="book-btn">Book Now</button>
+
+</a>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</body>
+</html>

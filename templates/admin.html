@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Admin Dashboard</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<style>
+
+body{
+font-family:Arial;
+background:#f4f7f9;
+}
+
+.container{
+width:90%;
+margin:auto;
+}
+
+h2{
+margin-top:30px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+background:white;
+margin-bottom:40px;
+}
+
+th, td{
+padding:10px;
+border:1px solid #ddd;
+text-align:center;
+}
+
+th{
+background:#002347;
+color:white;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Admin Dashboard</h1>
+
+<h2>Users</h2>
+
+<table>
+
+<tr>
+<th>ID</th>
+<th>Username</th>
+<th>Email</th>
+<th>Admin</th>
+</tr>
+
+{% for user in users %}
+
+<tr>
+<td>{{ user.id }}</td>
+<td>{{ user.username }}</td>
+<td>{{ user.email }}</td>
+<td>{{ user.is_admin }}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+<h2>Bookings</h2>
+
+<table>
+
+<tr>
+<th>ID</th>
+<th>User ID</th>
+<th>Airline</th>
+<th>Route</th>
+<th>Seat</th>
+<th>Price</th>
+</tr>
+
+{% for b in bookings %}
+
+<tr>
+<td>{{ b.id }}</td>
+<td>{{ b.user_id }}</td>
+<td>{{ b.airline }}</td>
+<td>{{ b.source }} → {{ b.destination }}</td>
+<td>{{ b.seat }}</td>
+<td>₹{{ b.price }}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+</html>

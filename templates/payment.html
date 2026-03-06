@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Payment</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<style>
+
+body{
+font-family:Arial;
+background:#f4f7f9;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.payment-box{
+background:white;
+width:450px;
+padding:30px;
+border-radius:10px;
+box-shadow:0 6px 20px rgba(0,0,0,0.2);
+}
+
+h2{
+margin-top:0;
+text-align:center;
+}
+
+.method label{
+display:block;
+margin:8px 0;
+cursor:pointer;
+}
+
+.payment-section{
+margin-top:20px;
+}
+
+input, select{
+width:100%;
+padding:10px;
+margin:6px 0;
+border-radius:5px;
+border:1px solid #ccc;
+}
+
+button{
+width:100%;
+padding:12px;
+margin-top:15px;
+border:none;
+background:#ff6600;
+color:white;
+font-size:16px;
+border-radius:6px;
+cursor:pointer;
+}
+
+button:hover{
+background:#ff8533;
+}
+
+.wallet-buttons button{
+width:48%;
+margin:4px 1%;
+background:#444;
+}
+
+.wallet-buttons button:hover{
+background:#666;
+}
+
+.qr{
+text-align:center;
+}
+
+.qr img{
+width:140px;
+}
+
+.plane{
+font-size:50px;
+text-align:center;
+margin-top:10px;
+transition:2s;
+}
+
+.takeoff{
+transform:translateX(600px) translateY(-200px);
+opacity:0;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="payment-box">
+
+<h2>Payment</h2>
+
+<p><strong>Seat:</strong> {{ seat }}</p>
+<p><strong>Total Amount:</strong> ₹{{ price }}</p>
+
+<div class="method">
+
+<h3>Select Payment Method</h3>
+
+<label><input type="radio" name="paymethod" onclick="show('upi')" checked> UPI</label>
+
+<label><input type="radio" name="paymethod" onclick="show('card')"> Credit / Debit Card</label>
+
+<label><input type="radio" name="paymethod" onclick="show('netbank')"> Net Banking</label>
+
+<label><input type="radio" name="paymethod" onclick="show('wallet')"> Wallet (Paytm / Amazon Pay)</label>
+
+<label><input type="radio" name="paymethod" onclick="show('qr')"> Scan QR (UPI)</label>
+
+<label><input type="radio" name="paymethod" onclick="show('emi')"> EMI</label>
+
+</div>
+
+<!-- UPI -->
+
+<div class="payment-section" id="upi">
+
+<input type="text" placeholder="Enter UPI ID (example@upi)">
+
+</div>
+
+<!-- CARD -->
+
+<div class="payment-section" id="card" style="display:none;">
+
+<input type="text" placeholder="Card Number" maxlength="16">
+
+<input type="text" placeholder="Card Holder Name">
+
+<input type="text" placeholder="Expiry (MM/YY)" maxlength="5">
+
+<input type="password" placeholder="CVV" maxlength="3">
+
+</div>
+
+<!-- NET BANK -->
+
+<div class="payment-section" id="netbank" style="display:none;">
+
+<select>
+
+<option>Select Bank</option>
+
+<option>SBI</option>
+<option>HDFC</option>
+<option>ICICI</option>
+<option>Axis Bank</option>
+<option>Kotak</option>
+
+</select>
+
+</div>
+
+<!-- WALLET -->
+
+<div class="payment-section wallet-buttons" id="wallet" style="display:none;">
+
+<button>Paytm</button>
+<button>Amazon Pay</button>
+<button>PhonePe</button>
+<button>Google Pay</button>
+
+</div>
+
+<!-- QR -->
+
+<div class="payment-section qr" id="qr" style="display:none;">
+
+<p>Scan QR to Pay</p>
+
+<img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=UPI-PAYMENT">
+
+</div>
+
+<!-- EMI -->
+
+<div class="payment-section" id="emi" style="display:none;">
+
+<select>
+
+<option>Select EMI Plan</option>
+
+<option>3 Months</option>
+<option>6 Months</option>
+<option>12 Months</option>
+
+</select>
+
+</div>
+
+<button onclick="startFlight()">Pay ₹{{ price }}</button>
+
+<div class="plane" id="plane">✈️</div>
+
+</div>
+
+
+<form id="payForm" action="/success" method="POST" style="display:none;">
+
+<input type="hidden" name="airline" value="{{ airline }}">
+<input type="hidden" name="price" value="{{ price }}">
+<input type="hidden" name="source" value="{{ source }}">
+<input type="hidden" name="destination" value="{{ destination }}">
+<input type="hidden" name="seat" value="{{ seat }}">
+<input type="hidden" name="date" value="{{ date }}">
+
+</form>
+
+<script>
+
+function show(method){
+
+let sections=["upi","card","netbank","wallet","qr","emi"];
+
+sections.forEach(id=>{
+document.getElementById(id).style.display="none";
+});
+
+document.getElementById(method).style.display="block";
+
+}
+
+function startFlight(){
+
+document.getElementById("plane").classList.add("takeoff");
+
+setTimeout(()=>{
+document.getElementById("payForm").submit();
+},1800);
+
+}
+
+</script>
+
+</body>
+</html>

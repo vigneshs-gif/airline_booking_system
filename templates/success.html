@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Booking Confirmed</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<style>
+
+body{
+background:#f4f7f9;
+font-family:Arial, Helvetica, sans-serif;
+margin:0;
+}
+
+.ticket{
+width:600px;
+margin:40px auto;
+background:white;
+border-radius:12px;
+box-shadow:0 6px 20px rgba(0,0,0,0.15);
+padding:25px;
+}
+
+.ticket-header{
+text-align:center;
+border-bottom:2px dashed #ccc;
+padding-bottom:15px;
+}
+
+.ticket-header h2{
+color:#27ae60;
+margin:10px 0;
+}
+
+.success{
+color:green;
+font-weight:bold;
+}
+
+.ticket-body{
+margin-top:20px;
+}
+
+.ticket-row{
+display:flex;
+justify-content:space-between;
+margin:12px 0;
+font-size:16px;
+}
+
+.qr-box{
+text-align:center;
+margin-top:20px;
+}
+
+.qr-box img{
+width:140px;
+}
+
+.actions{
+text-align:center;
+margin-top:25px;
+}
+
+.actions button{
+padding:10px 18px;
+margin:5px;
+border:none;
+background:#ff6600;
+color:white;
+border-radius:6px;
+cursor:pointer;
+font-size:14px;
+}
+
+.actions button:hover{
+background:#ff8533;
+}
+
+.plane{
+font-size:40px;
+animation:fly 1.5s ease-in-out;
+display:inline-block;
+}
+
+@keyframes fly{
+0%{transform:translateX(-60px); opacity:0;}
+100%{transform:translateX(0); opacity:1;}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="ticket">
+
+<div class="ticket-header">
+
+<div class="plane">✈️</div>
+
+<h2>Booking Confirmed</h2>
+
+<p class="success">Your flight has been successfully booked</p>
+
+</div>
+
+<div class="ticket-body">
+
+<div class="ticket-row">
+<span>Booking ID</span>
+<strong>{{ booking_id }}</strong>
+</div>
+
+<div class="ticket-row">
+<span>Airline</span>
+<strong>{{ airline }}</strong>
+</div>
+
+<div class="ticket-row">
+<span>Route</span>
+<strong>{{ source }} → {{ destination }}</strong>
+</div>
+
+<div class="ticket-row">
+<span>Date</span>
+<strong>{{ date }}</strong>
+</div>
+
+<div class="ticket-row">
+<span>Seat</span>
+<strong>{{ seat }}</strong>
+</div>
+
+<div class="ticket-row">
+<span>Total Paid</span>
+<strong>₹{{ price }}</strong>
+</div>
+
+</div>
+
+<div class="qr-box">
+
+<h3>Scan QR to verify ticket</h3>
+
+<img src="{{ url_for('static', filename=qr_code) }}">
+
+</div>
+
+<div class="actions">
+
+<a href="/">
+<button>Return Home</button>
+</a>
+
+<a href="/my-bookings">
+<button>My Bookings</button>
+</a>
+
+<a href="/download-ticket?booking_id={{ booking_id }}">
+<button>Download Ticket</button>
+</a>
+
+</div>
+
+</div>
+
+</body>
+</html>

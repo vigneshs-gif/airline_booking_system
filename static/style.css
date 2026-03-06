@@ -1,0 +1,156 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f2f6fc;
+}
+
+.navbar {
+    background: #003366;
+    color: white;
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+.hero {
+    text-align: center;
+    margin-top: 100px;
+}
+
+.search-box input {
+    padding: 10px;
+    margin: 5px;
+    width: 200px;
+}
+
+.search-box button {
+    padding: 10px 20px;
+    background: #ff6600;
+    border: none;
+    color: white;
+    cursor: pointer;
+}
+
+.search-box button:hover {
+    background: #e65c00;
+}
+
+.results-container {
+    width: 80%;
+    margin: 40px auto;
+}
+
+.flight-card {
+    background: white;
+    padding: 20px;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 0 8px rgba(0,0,0,0.1);
+}
+
+.book-btn {
+    padding: 10px 20px;
+    background: #ff6600;
+    border: none;
+    color: white;
+    cursor: pointer;
+}
+
+.book-btn:hover {
+    background: #e65c00;
+}
+.seat-container {
+    margin-top: 40px;
+}
+
+.row {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+
+.seat {
+    width: 55px;
+    height: 55px;
+    margin: 8px;
+    background: #d9d9d9;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    border-radius: 8px;
+    transition: 0.2s;
+}
+
+.seat:hover {
+    background: #4CAF50;
+    color: white;
+    transform: scale(1.05);
+    margin: 8px;
+    box-shadow: 0 30px 30px rgba(0, 0, 0, 0.3);
+}
+
+
+.aisle {
+    width: 40px;
+}
+body { margin: 0; font-family: 'Segoe UI', sans-serif; background: #f4f7f6; }
+.navbar { background: #003366; color: white; padding: 15px 40px; display: flex; justify-content: space-between; align-items: center; }
+.navbar a { color: white; text-decoration: none; margin-left: 20px; font-weight: bold; }
+.hero { text-align: center; padding: 60px; background: white; margin: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+.search-box input { padding: 10px; margin: 5px; width: 180px; border: 1px solid #ccc; border-radius: 5px; }
+button { padding: 10px 20px; background: #ff6600; border: none; color: white; cursor: pointer; border-radius: 5px; font-weight: bold; }
+button:hover { background: #e65c00; }
+.flash { padding: 10px; text-align: center; font-weight: bold; }
+.success-msg { background: #d4edda; color: #155724; }
+.danger-msg { background: #f8d7da; color: #721c24; }
+.flight-card { background: white; padding: 20px; margin: 10px auto; width: 80%; display: flex; justify-content: space-between; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+.seat { width: 50px; height: 50px; margin: 5px; background: #ddd; border: none; cursor: pointer; border-radius: 5px; }
+.seat:hover { background: #4CAF50; color: white; }
+.ticket { width: 500px; margin: 40px auto; background: white; padding: 30px; border-radius: 15px; border: 2px dashed #003366; }
+
+/* The Plane Styling */
+.plane-container {
+    text-align: center;
+    margin: 20px 0;
+    font-size: 50px;
+    height: 100px;
+    overflow: hidden;
+    position: relative;
+}
+
+.fa-plane {
+    display: inline-block;
+    transition: transform 0.5s ease;
+}
+
+/* Take-off Animation */
+@keyframes takeoff {
+    0% { transform: translate(0, 0) rotate(0deg); }
+    100% { transform: translate(500px, -200px) rotate(-20deg); opacity: 0; }
+}
+
+/* Landing Animation */
+@keyframes landing {
+    0% { transform: translate(-500px, -100px) rotate(-10deg); opacity: 0; }
+    100% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+}
+
+/* Failed Flight (Wobble) */
+@keyframes wobble {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-10px) rotate(-5deg); }
+    75% { transform: translateX(10px) rotate(5deg); }
+}
+
+.animate-takeoff { animation: takeoff 2s forwards; }
+.animate-landing { animation: landing 1.5s forwards; }
+.animate-failed { animation: wobble 0.5s infinite; }

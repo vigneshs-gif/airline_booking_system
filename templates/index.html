@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SkyWings Airlines</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<style>
+
+body{
+margin:0;
+font-family:Arial, Helvetica, sans-serif;
+background:#f4f7f9;
+}
+
+/* NAVBAR */
+
+.navbar{
+background:#002347;
+color:white;
+padding:15px 40px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.navbar a{
+color:white;
+text-decoration:none;
+margin-left:20px;
+}
+
+/* HERO */
+
+.hero{
+background:url("https://images.unsplash.com/photo-1436491865332-7a61a109cc05");
+background-size:cover;
+background-position:center;
+height:350px;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+/* SEARCH BOX */
+
+.search-box{
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0 5px 20px rgba(0,0,0,0.2);
+width:450px;
+text-align:center;
+}
+
+input{
+width:100%;
+padding:12px;
+margin:8px 0;
+border-radius:6px;
+border:1px solid #ccc;
+}
+
+button{
+width:100%;
+padding:12px;
+border:none;
+background:#ff6600;
+color:white;
+font-size:16px;
+border-radius:6px;
+cursor:pointer;
+}
+
+button:hover{
+background:#ff8533;
+}
+
+/* FLASH MESSAGE */
+
+.flash{
+color:red;
+margin-bottom:10px;
+text-align:center;
+}
+
+features{
+display:flex;
+justify-content:center;
+gap:40px;
+padding:40px;
+flex-wrap:wrap;
+}
+
+.feature{
+text-align:center;
+width:200px;
+}
+
+footer{
+background:#002347;
+color:white;
+text-align:center;
+padding:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<div class="navbar">
+
+<h2>✈ SkyWings Airlines</h2>
+
+<div>
+
+<a href="/">Home</a>
+
+{% if 'user' in session %}
+<a href="/my-bookings">My Bookings</a>
+<a href="/logout">Logout</a>
+{% else %}
+<a href="/login">Login</a>
+{% endif %}
+
+</div>
+
+</div>
+
+
+<!-- HERO SEARCH -->
+
+<div class="hero">
+
+<div class="search-box">
+
+<h2>Book Your Flight</h2>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+{% for category, message in messages %}
+
+<div class="flash">{{ message }}</div>
+<div class="features">
+
+<div class="feature">
+<h3>✈ Global Flights</h3>
+<p>Travel to 100+ destinations worldwide.</p>
+</div>
+
+
+</div>
+
+{% endfor %}
+{% endif %}
+{% endwith %}
+
+<form action="/search" method="POST">
+
+<input type="text" name="source" placeholder="From (City)" required>
+
+<input type="text" name="destination" placeholder="To (City)" required>
+
+<input type="date" name="date" required>
+
+<button type="submit">Search Flights</button>
+
+</form>
+
+</div>
+
+</div>
+<div class="feature">
+<h3>💰 Best Prices</h3>
+<p>Affordable fares with great deals.</p>
+</div>
+
+<div class="feature">
+<h3>🕒 24/7 Support</h3>
+<p>Customer support anytime you need.</p>
+</div>
+
+<footer>
+
+<p>© 2026 SkyWings Airlines</p>
+<p>Safe • Fast • Reliable</p>
+
+</footer>
+
+</body>
+</html>

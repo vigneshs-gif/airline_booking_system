@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SkyWings | Login</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<style>
+
+body{
+margin:0;
+font-family:Arial, Helvetica, sans-serif;
+background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+url("https://images.unsplash.com/photo-1436491865332-7a61a109cc05");
+background-size:cover;
+background-position:center;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.glass-card{
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(15px);
+border:1px solid rgba(255,255,255,0.2);
+padding:40px;
+border-radius:20px;
+width:380px;
+color:white;
+box-shadow:0 8px 32px rgba(0,0,0,0.3);
+text-align:center;
+}
+
+input{
+width:100%;
+padding:12px;
+margin:10px 0;
+background:rgba(255,255,255,0.1);
+border:1px solid rgba(255,255,255,0.3);
+border-radius:8px;
+color:white;
+outline:none;
+}
+
+input::placeholder{
+color:#ddd;
+}
+
+button{
+width:100%;
+padding:12px;
+border:none;
+border-radius:8px;
+background:#ff6600;
+color:white;
+font-size:16px;
+cursor:pointer;
+margin-top:15px;
+}
+
+button:hover{
+background:#ff8533;
+}
+
+.toggle-btn{
+cursor:pointer;
+color:#ff6600;
+font-weight:bold;
+}
+
+.flash{
+font-size:0.9em;
+margin-top:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="glass-card">
+
+<h2 id="form-title">Login to SkyWings</h2>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+{% for category, message in messages %}
+
+<p class="flash" style="color: {{ 'red' if category=='danger' else '#2ecc71' }};">
+{{ message }}
+</p>
+
+{% endfor %}
+{% endif %}
+{% endwith %}
+
+<form action="/auth" method="POST" id="authForm">
+
+<input type="text" name="username" placeholder="Username" required>
+
+<input type="email" name="email" id="emailField"
+placeholder="Email Address" style="display:none;">
+
+<input type="password" name="password" placeholder="Password" required>
+
+<input type="hidden" name="mode" id="formMode" value="login">
+
+<button type="submit">Continue</button>
+
+</form>
+
+<p style="margin-top:20px;">
+<span id="toggle-text">New to SkyWings?</span>
+<span class="toggle-btn" onclick="toggleMode()">Click here</span>
+</p>
+
+</div>
+
+<script>
+
+function toggleMode(){
+
+const mode = document.getElementById("formMode");
+const title = document.getElementById("form-title");
+const email = document.getElementById("emailField");
+const text = document.getElementById("toggle-text");
+
+if(mode.value === "login"){
+
+mode.value="signup";
+title.innerText="Join SkyWings";
+email.style.display="block";
+email.required=true;
+text.innerText="Already have an account?";
+
+}
+else{
+
+mode.value="login";
+title.innerText="Login to SkyWings";
+email.style.display="none";
+email.required=false;
+text.innerText="New to SkyWings?";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
